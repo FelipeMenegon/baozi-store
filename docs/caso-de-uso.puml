@@ -1,0 +1,55 @@
+@startuml caso-de-uso
+left to right direction
+skinparam dpi 150
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actorBorderColor #333333
+
+actor "Usuário da API" as U
+
+rectangle "API REST - Baozi Store" {
+  usecase "Cadastrar cliente" as C1
+  usecase "Listar clientes" as C2
+  usecase "Consultar cliente por ID" as C3
+  usecase "Atualizar cliente" as C4
+  usecase "Excluir cliente" as C5
+
+  usecase "Cadastrar produto" as P1
+  usecase "Listar produtos" as P2
+  usecase "Consultar produto por ID" as P3
+  usecase "Atualizar produto" as P4
+  usecase "Excluir produto" as P5
+
+  usecase "Registrar pedido" as O1
+  usecase "Listar pedidos" as O2
+  usecase "Consultar pedido por ID" as O3
+  usecase "Atualizar pedido" as O4
+  usecase "Excluir pedido" as O5
+
+  usecase "Validar cliente e produto" as V
+}
+
+U -- C1
+U -- C2
+U -- C3
+U -- C4
+U -- C5
+U -- P1
+U -- P2
+U -- P3
+U -- P4
+U -- P5
+U -- O1
+U -- O2
+U -- O3
+U -- O4
+U -- O5
+
+O1 ..> V : <<include>>
+O4 ..> V : <<include>>
+@enduml
